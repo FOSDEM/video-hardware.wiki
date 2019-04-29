@@ -1,2 +1,2 @@
-* **bleeding panel**. A bleeding panel is 
+* **bleeding panel**. A bleeding panel is what happens when the thing is still turned on, but no data is being pushed to it.
 * [**CSI1 interface**](https://en.wikipedia.org/wiki/Camera_Serial_Interface) . The A20 is a kind of CSI1 interface. It's not perfectly standards compliant.
