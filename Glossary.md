@@ -1,3 +1,4 @@
 * [**Adafruit TFP401 HDMI input**](https://www.adafruit.com/product/2219). This board enables some limited testing of the video input to the A20-Olinuxino-Lime2's CSI1 interface before the custom ADV7611 board is ready. It supports video input only, so no audio! Mostly useful for bandwidth testing.
 * **bleeding panel**. A bleeding panel is what happens when the thing is still turned on, but no data is being pushed to it.
 * [**CSI**] This is not [Camera Serial Interface](https://en.wikipedia.org/wiki/Camera_Serial_Interface), which is serial and a MIPI standard. This is CMOS Sensor Interface, which exposes a parallel data bus and signalling, and often only supports reduced rate and reduced colour gamut camera modules. In our case, we hope to push 24bit RGB at 75MHz to the CSI1 interface.
+* hpout: headphone out
