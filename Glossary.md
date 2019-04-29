@@ -2,3 +2,4 @@
 * **bleeding panel**. A bleeding panel is what happens when the thing is still turned on, but no data is being pushed to it.
 * [**CSI**] This is not [Camera Serial Interface](https://en.wikipedia.org/wiki/Camera_Serial_Interface), which is serial and a MIPI standard. This is CMOS Sensor Interface, which exposes a parallel data bus and signalling, and often only supports reduced rate and reduced colour gamut camera modules. In our case, we hope to push 24bit RGB at 75MHz to the CSI1 interface.
 * hpout: headphone out
+* [**I2S**](https://en.wikipedia.org/wiki/I%C2%B2S) (Inter-IC Sound), pronounced eye-squared-ess, is an electrical serial bus interface standard used for connecting digital audio devices together. It is used to communicate PCM audio data between integrated circuits in an electronic device.
