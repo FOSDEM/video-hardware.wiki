@@ -4,3 +4,4 @@
 * [**dotclock**](https://www.eizoglobal.com/support/glossary/d/dot_clock_dot_frequency/) The frequency with which dots (or pixels) are illuminated on the screen; how quickly a single dot can be produced on the screen. A general formula for calculating the dot frequency is: D x 1.25 x fH (the number of dots in a line multiplied by a constant between 1.25 and 1.3 multiplied by the horizontal scanning frequency).
 * hpout: headphone out
 * [**I2S**](https://en.wikipedia.org/wiki/I%C2%B2S) (Inter-IC Sound), pronounced eye-squared-ess, is an electrical serial bus interface standard used for connecting digital audio devices together. It is used to communicate PCM audio data between integrated circuits in an electronic device.
+* **vb2 dequeueing** . vb2 stands for "video buffer". [**Dequeueing**](https://en.wikipedia.org/wiki/Queue_(abstract_data_type)) is the first out part of FIFO.
