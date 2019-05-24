@@ -1,0 +1,1 @@
+https://sidbala.com/h-264-is-magic/ is a really nice very high level overview of the basic techniques used in most video codes.
