@@ -1,0 +1,75 @@
+We are of course using patches on top of mainline u-boot and mainline kernel.
+
+= sd card =
+
+For now, we will use an sd-card as our storage.
+
+[http://linux-sunxi.org/Bootable_SD_card#Cleaning Clean the sd-card:]
+<pre>dd if=/dev/zero of=/dev/mmcblk0 bs=1k count=1024</pre>
+
+[http://linux-sunxi.org/Bootable_SD_card#With_separate_boot_partition Partition the sd-card:]
+<pre>fdisk /dev/mmcblk0</pre>
+
+This is what libv's 16GB sd cards look like:
+<pre>Disk /dev/mmcblk0: 14.9 GiB, 16003891200 bytes, 31257600 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x65796300
+
+Device         Boot  Start      End  Sectors  Size Id Type
+/dev/mmcblk0p1        2048   264191   262144  128M  c W95 FAT32 (LBA)
+/dev/mmcblk0p2      264192 31257599 30993408 14.8G 83 Linux</pre>
+
+Now create filesystems:
+<pre>mkfs.vfat /dev/mmcblk0p1</pre>
+<pre>mkfs.ext4 /dev/mmcblk0p2</pre>
+
+= toolchain =
+
+If you are using a debian based operating system, you can just apt-get install a cross-compiler.
+
+Since libv is using opensuse still, he had to go and get [https://releases.linaro.org/components/toolchain/binaries/7.3-2018.05/arm-linux-gnueabihf/gcc-linaro-7.3.1-2018.05-x86_64_arm-linux-gnueabihf.tar.xz a tarballed toolchain from linaro.]
+
+This was untarred to ''/home/libv/fosdem/gcc-linaro-7.3.1-2018.05-x86_64_arm-linux-gnueabihf/bin/'', and it's path was added to PATH:
+<pre>export PATH="$PATH":/home/libv/fosdem/video-new/gcc-linaro-7.3.1-2018.05-x86_64_arm-linux-gnueabihf/bin/</pre>
+
+= u-boot =
+
+U-boot is current with the latest official release, namely v2019-07.
+
+The changes are:
+* enabling the 3.5" LCD for boot status.
+* adding GMAC_TX_DELAY=3 for the lime2's newer phyceiver
+* disabling hdmi as we want uboot to only show on the lcd.
+
+== Clone ==
+Clone the repo, master holds the relevant changes:<pre>git clone https://github.com/libv/fosdem-video-u-boot</pre>
+
+== Build ==
+<pre>make CROSS_COMPILE=arm-linux-gnueabihf- A20-OLinuXino-Lime2-fosdem_defconfig</pre>
+<pre>make -j4 CROSS_COMPILE=arm-linux-gnueabihf-</pre>
+
+== Install ==
+
+Clean: <pre>dd if=/dev/zero of=/dev/mmcblk0 bs=1k count=1023 seek=1</pre>
+Install: <pre>dd if=u-boot-sunxi-with-spl.bin of=/dev/mmcblk0 bs=1k seek=8</pre>
+
+== Configure ==
+
+Add the file ''boot.cmd'' to the filesytem at /dev/mmcblk0p1:
+<pre>fatload mmc 0 0x46000000 zImage
+fatload mmc 0 0x49000000 sun7i-a20-olinuxino-lime2-fosdem.dtb
+
+setenv bootargs console=ttyS0,115200 earlyprintk root=/dev/mmcblk0p2 rootwait panic=10 ${extra}
+
+bootz 0x46000000 - 0x49000000</pre>
+
+Now run to following to convert boot.cmd to boot.scr:
+<pre>mkimage -C none -A arm -T script -d boot.cmd boot.scr</pre>
+= kernel =
+
+= rootfs =
+
+= hdmi_test =
