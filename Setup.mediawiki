@@ -37,12 +37,14 @@ This was untarred to ''/home/libv/fosdem/gcc-linaro-7.3.1-2018.05-x86_64_arm-lin
 
 = u-boot =
 
-U-boot is current with the latest official release, namely v2019-07.
+[https://github.com/libv/fosdem-video-u-boot Our version of U-boot] is current with the latest official release, namely v2019-07.
 
 The changes are:
 * enabling the 3.5" LCD for boot status.
 * adding GMAC_TX_DELAY=3 for the lime2's newer phyceiver
 * disabling hdmi as we want uboot to only show on the lcd.
+
+[http://linux-sunxi.org/Mainline_U-Boot | The sunxi u-boot howto] is fully relevant, but below is the main points repeated anyway.
 
 == Clone ==
 Clone the repo, master holds the relevant changes:<pre>git clone https://github.com/libv/fosdem-video-u-boot</pre>
