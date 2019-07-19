@@ -75,7 +75,7 @@ Now run to following to convert boot.cmd to boot.scr:
 
 = kernel =
 
-[ Our kernel] is currently based on v5.2, and has the following changes on top:
+[https://github.com/libv/fosdem-video-linux Our kernel] is currently based on v5.2, and has the following changes on top:
 - Enables the 3.5" LCD.
 - Adds cedrus, a mpeg/h.264/h.265 encoder (unused)
 - Adds a device specific config and devicetree.
