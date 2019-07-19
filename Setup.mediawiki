@@ -76,10 +76,10 @@ Now run to following to convert boot.cmd to boot.scr:
 = kernel =
 
 [https://github.com/libv/fosdem-video-linux Our kernel] is currently based on v5.2, and has the following changes on top:
-- Enables the 3.5" LCD.
-- Adds cedrus, a mpeg/h.264/h.265 encoder (unused)
-- Adds a device specific config and devicetree.
-- Adds the sun4i_csi1 capture driver.
+* Enables the 3.5" LCD.
+* Adds cedrus, a mpeg/h.264/h.265 encoder (unused)
+* Adds a device specific config and devicetree.
+* Adds the sun4i_csi1 capture driver.
 
 == Clone ==
 
@@ -94,6 +94,7 @@ Build:<pre>make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- -j4 zImage modules d
 == Install ==
 
 Copy ''arch/arm/boot/zImage'' to the boot partition at mmcblk0p1.
+
 Copy ''arch/arm/boot/dts/sun7i-a20-olinuxino-lime2-fosdem.dtb'' to the boot partition at mmcblk0p1.
 
 Assuming that mmcblk0p2 is mounted at /mnt, run
