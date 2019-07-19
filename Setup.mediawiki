@@ -26,6 +26,10 @@ Now create filesystems:
 <pre>mkfs.vfat /dev/mmcblk0p1</pre>
 <pre>mkfs.ext4 /dev/mmcblk0p2</pre>
 
+= rootfs =
+
+Creating a debian rootfs with debootstrap is described on [http://linux-sunxi.org/Debootstrap the sunxi wiki.]
+
 = toolchain =
 
 If you are using a debian based operating system, you can just apt-get install a cross-compiler.
@@ -44,7 +48,7 @@ The changes are:
 * adding GMAC_TX_DELAY=3 for the lime2's newer phyceiver
 * disabling hdmi as we want uboot to only show on the lcd.
 
-[http://linux-sunxi.org/Mainline_U-Boot | The sunxi u-boot howto] is fully relevant, but below is the main points repeated anyway.
+[http://linux-sunxi.org/Mainline_U-Boot The sunxi u-boot howto] is fully relevant, but below is the main points repeated anyway.
 
 == Clone ==
 Clone the repo, master holds the relevant changes:<pre>git clone https://github.com/libv/fosdem-video-u-boot</pre>
@@ -68,8 +72,58 @@ bootz 0x46000000 - 0x49000000</pre>
 
 Now run to following to convert boot.cmd to boot.scr:
 <pre>mkimage -C none -A arm -T script -d boot.cmd boot.scr</pre>
+
 = kernel =
 
-= rootfs =
+[ Our kernel] is currently based on v5.2, and has the following changes on top:
+- Enables the 3.5" LCD.
+- Adds cedrus, a mpeg/h.264/h.265 encoder (unused)
+- Adds a device specific config and devicetree.
+- Adds the sun4i_csi1 capture driver.
+
+== Clone ==
+
+<pre>git clone https://github.com/libv/fosdem-video-linux</pre>
+
+== Build ==
+
+Configure:<pre>make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- sunxi_fosdem_defconfig</pre>
+
+Build:<pre>make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- -j4 zImage modules dtbs</pre>
+
+== Install ==
+
+Copy ''arch/arm/boot/zImage'' to the boot partition at mmcblk0p1.
+Copy ''arch/arm/boot/dts/sun7i-a20-olinuxino-lime2-fosdem.dtb'' to the boot partition at mmcblk0p1.
+
+Assuming that mmcblk0p2 is mounted at /mnt, run
+<pre>make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- -j4 INSTALL_MOD_PATH=/mnt/ modules_install</pre>
 
 = hdmi_test =
+
+[https://github.com/libv/fosdem-video-hdmi-test Our current test code] contains two utilities, one for outputting a test image using KMS, and for capturing it and verifying it contents using V4L2.
+
+It will run on the target devices. I used a banana-pi for hdmi output, and the lime2 with adapter for input. So it is best to clone and build the small utilities there.
+
+== prerequisites ==
+
+You will want to install a few packages:
+* build-essential
+* git
+
+== clone ==
+
+<pre>git clone https://github.com/libv/fosdem-video-hdmi-test</pre>
+
+== Build ==
+
+<pre>make</pre>
+
+== Output ==
+
+Run the following to display 1 million frames.
+<pre>./hdmi_output 1000000</pre>
+
+== Capture ==
+
+<pre>./hdmi_capture</pre>
