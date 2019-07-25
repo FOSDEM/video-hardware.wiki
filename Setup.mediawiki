@@ -47,6 +47,7 @@ The changes are:
 * enabling the 3.5" LCD for boot status.
 * adding GMAC_TX_DELAY=3 for the lime2's newer phyceiver
 * disabling hdmi as we want uboot to only show on the lcd.
+* enable simplefb
 
 [http://linux-sunxi.org/Mainline_U-Boot The sunxi u-boot howto] is fully relevant, but below is the main points repeated anyway.
 
@@ -67,7 +68,7 @@ Install: <pre>dd if=u-boot-sunxi-with-spl.bin of=/dev/mmcblk0 bs=1k seek=8</pre>
 Add the file ''boot.cmd'' to the filesytem at /dev/mmcblk0p1:
 <pre>fatload mmc 0 0x46000000 zImage
 fatload mmc 0 0x49000000 sun7i-a20-olinuxino-lime2-fosdem.dtb
-setenv bootargs console=ttyS0,115200 earlyprintk root=/dev/mmcblk0p2 rootwait panic=10 ${extra}
+setenv bootargs console=ttyS0,115200 console=tty0 consoleblank=0 root=/dev/mmcblk0p2 rootwait panic=10 ${extra}
 bootz 0x46000000 - 0x49000000</pre>
 
 Now run to following to convert boot.cmd to boot.scr:
@@ -80,6 +81,8 @@ Now run to following to convert boot.cmd to boot.scr:
 * Adds cedrus, a mpeg/h.264/h.265 encoder (unused)
 * Adds a device specific config and devicetree.
 * Adds the sun4i_csi1 capture driver.
+* fix hdmi clocking to work with u-boot ignoring hdmi
+* fix lcd simplefb setup so the panel does not bleed and so it keeps its backlight enabled
 
 == Clone ==
 
