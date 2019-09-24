@@ -71,7 +71,7 @@ fatload mmc 0 0x49000000 sun7i-a20-olinuxino-lime2-fosdem.dtb
 setenv bootargs console=ttyS0,115200 console=tty0 consoleblank=0 root=/dev/mmcblk0p2 rootwait panic=10 ${extra}
 bootz 0x46000000 - 0x49000000</pre>
 
-Now run to following to convert boot.cmd to boot.scr:
+Now run to following to convert ''boot.cmd'' to ''boot.scr'' (''mkimage'' is part of package ''u-boot-tools''):
 <pre>mkimage -C none -A arm -T script -d boot.cmd boot.scr</pre>
 
 = kernel =
@@ -83,6 +83,7 @@ Now run to following to convert boot.cmd to boot.scr:
 * Adds the sun4i_csi1 capture driver.
 * fix hdmi clocking to work with u-boot ignoring hdmi
 * fix lcd simplefb setup so the panel does not bleed and so it keeps its backlight enabled
+* fixes all sorts of kms issues
 
 == Clone ==
 
