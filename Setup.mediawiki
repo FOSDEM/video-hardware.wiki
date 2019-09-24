@@ -104,6 +104,19 @@ Copy ''arch/arm/boot/dts/sun7i-a20-olinuxino-lime2-fosdem.dtb'' to the boot part
 Assuming that mmcblk0p2 is mounted at /mnt, run
 <pre>make ARCH=arm CROSS_COMPILE=arm-linux-gnueabihf- -j4 INSTALL_MOD_PATH=/mnt/ modules_install</pre>
 
+= Add a user =
+
+As root, run:<pre>adduser <username></pre>
+
+And make him part of the ''video'' group:<pre>adduser <username> video</pre>
+
+== Set up key based login ==
+Assuming that you want the same authorized keys for root to apply to the user:
+<pre>mkdir /home/username/.ssh
+chmod 700 /home/username/.ssh
+cp .ssh/authorized_keys /home/username/.ssh/
+chown -R username.username /home/username/.ssh/</pre>
+
 = hdmi_test =
 
 [https://github.com/libv/fosdem-video-hdmi-test Our current test code] contains two utilities, one for outputting a test image using KMS, and for capturing it and verifying it contents using V4L2.
