@@ -145,11 +145,41 @@ Before the closing ''#endif''.
 
 <pre>make</pre>
 
-== Output ==
+== Run ==
 
-Run the following to display 1 million frames.
-<pre>./hdmi_output 1000000</pre>
+Make sure that hdmi is connected, and run:
 
-== Capture ==
+<pre>./juggler</pre>
 
-<pre>./hdmi_capture</pre>
+This will capture and test 1000 frames, and then stop displaying, while endlessly displaying the last frame. You can add an optional number to test more frames.
+
+Use Ctrl-C to halt this program.
+
+= Test Output =
+
+You need to currently still have a valid test device attached. Your useful options are any other allwinner A20 based device, like another lime2, or our ubiquitous Banana-Pi M1.
+
+You should be able to copy the SD card you just created, or start afresh.
+
+== Banana Pi M1 ==
+
+If you are using the Banana Pi M1, then you need to install another u-boot, and another DTB file:
+
+For u-boot, build ''Bananapi_defconfig''
+
+For dtb, ''choose arch/arm/boot/dts/sun7i-a20-bananapi.dtb''
+
+== Necessary changes ==
+
+You will want to change the hostname in ''/etc/hostname''.
+
+You also want to generate new ssh keys:<pre>rm /etc/ssh/ssh_host_*
+dpkg-reconfigure openssh-server</pre>
+
+Instead of restarting network and sshd, it's probably faster to just reboot.
+
+== Test output tool ==
+
+Run:<pre>./test_output 1000000</pre>
+
+To start outputting 1M sequential frames, that the juggler tool currently tests for.
