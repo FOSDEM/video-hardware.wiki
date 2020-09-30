@@ -34,10 +34,10 @@ Creating a debian rootfs with debootstrap is described on [http://linux-sunxi.or
 
 If you are using a debian based operating system, you can just apt-get install a cross-compiler.
 
-Since libv is using opensuse still, he had to go and get [https://releases.linaro.org/components/toolchain/binaries/7.3-2018.05/arm-linux-gnueabihf/gcc-linaro-7.3.1-2018.05-x86_64_arm-linux-gnueabihf.tar.xz a tarballed toolchain from linaro.]
+Since libv is using opensuse still, he had to go and get [https://releases.linaro.org/components/toolchain/binaries/7.5-2019.12/arm-linux-gnueabihf/gcc-linaro-7.5.0-2019.12-x86_64_arm-linux-gnueabihf.tar.xz a tarballed toolchain from linaro.]
 
-This was untarred to ''/home/libv/fosdem/gcc-linaro-7.3.1-2018.05-x86_64_arm-linux-gnueabihf/bin/'', and it's path was added to PATH:
-<pre>export PATH="$PATH":/home/libv/fosdem/video-new/gcc-linaro-7.3.1-2018.05-x86_64_arm-linux-gnueabihf/bin/</pre>
+This was untarred to ''/home/libv/fosdem/video/gcc-linaro-7.5.0-2019.12-x86_64_arm-linux-gnueabihf/bin/'', and it's path was added to PATH:
+<pre>export PATH="$PATH":/home/libv/fosdem/video/gcc-linaro-7.5.0-2019.12-x86_64_arm-linux-gnueabihf/bin/</pre>
 
 = u-boot =
 
