@@ -68,7 +68,7 @@ Install: <pre>dd if=u-boot-sunxi-with-spl.bin of=/dev/mmcblk0 bs=1k seek=8</pre>
 Add the file ''boot.cmd'' to the filesytem at /dev/mmcblk0p1:
 <pre>fatload mmc 0 0x46000000 zImage
 fatload mmc 0 0x49000000 sun7i-a20-olinuxino-lime2-fosdem.dtb
-setenv bootargs console=ttyS0,115200 console=tty0 consoleblank=0 root=/dev/mmcblk0p2 rootwait panic=10 ${extra}
+setenv bootargs console=ttyS0,115200 consoleblank=0 cma=256M root=/dev/mmcblk0p2 rootwait panic=10 ${extra}
 bootz 0x46000000 - 0x49000000</pre>
 
 Now run to following to convert ''boot.cmd'' to ''boot.scr'' (''mkimage'' is part of package ''u-boot-tools''):
