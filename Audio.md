@@ -6,7 +6,7 @@ For Audio, we are currently centralizing everything at the camera with XLR cable
 
 I2S pin functionality has been verified, and the necessary software changes were made.
 
-The test capture was done between 2 Lime2 boards and 2 Lime2 UEXT Cables, and then some terminal wire in between. This capture was not very solid, and at 1.3x the normal speed, with lots of clicks and pitch shifts in between. This was either due to crosstalk/interference, or there is some an issue between DMA and FIFO handling (fifo interrupt levels might need to be changed).
+The test capture was done between 2 Lime2 boards and 2 Lime2 UEXT Cables, and then some terminal wire in between. This capture was not very solid, and at 1.3x the normal speed, with lots of clicks and pitch shifts in between. This was either due to crosstalk/interference (~45cm cabling mess), or there is some an issue between DMA and FIFO handling (fifo interrupt levels might need to be changed).
 
 Design choices for the daughterboard:
 
@@ -30,5 +30,8 @@ We need to provide a header for a further analog audio daughterboard. This heade
 * 7-8 GPIO/EINTs: 1 for each connector (1xheadphone, 2x microphone, 4 XLRs)
 * 1 I2C bus (as why not)
 
-3.5mm jack connectors with extra switch: [Cui devices SJ-3579AN](https://www.cuidevices.com/product/resource/sj-357xn.pdf): ~0.80EUR for 500 at mouser. We need 3 per board.
-3-pin XLR connectors with extra switch: [amphenol AC3MAH4-SW-B](https://www.amphenol-sine.com/pdf/datasheet/AC3MAH4-SW-B.pdf): ~2.50 for 500 at mouser, we need 4 per board.
+To be able to sense connectors being plugged, we will need special versions:
+* 3.5mm jack connectors with extra switch: [Cui devices SJ-3579AN](https://www.cuidevices.com/product/resource/sj-357xn.pdf): ~0.80EUR for 500 at mouser. We need 3 per board.
+* 3-pin XLR connectors with extra switch: [amphenol AC3MAH4-SW-B](https://www.amphenol-sine.com/pdf/datasheet/AC3MAH4-SW-B.pdf): ~2.50 for 500 at mouser, we need 4 per board.
+
+An Olimex A20 Olinuxino Micro will be used for testing, and since 1 special 3.5mm connector, with extra switchgear!, was scrapped from an broken active pc-speaker, the functionality of 1 headphone jack detection interrupt will be tested.
