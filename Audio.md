@@ -32,6 +32,18 @@ We need to provide a header for a further analog audio daughterboard. This heade
 
 To be able to sense connectors being plugged, we will need special versions:
 * 3.5mm jack connectors with extra switch: [Cui devices SJ-3579AN](https://www.cuidevices.com/product/resource/sj-357xn.pdf): ~0.80EUR for 500 at mouser. We need 3 per board.
-* 3-pin XLR connectors with extra switch: [amphenol AC3MAH4-SW-B](https://www.amphenol-sine.com/pdf/datasheet/AC3MAH4-SW-B.pdf): ~2.50 for 500 at mouser, we need 4 per board.
+* 3-pin Male XLR connectors with extra switch: [amphenol AC3MAH4-SW-B](https://www.amphenol-sine.com/pdf/datasheet/AC3MAH4-SW-B.pdf): ~2.50 for 500 at mouser, we need 2 per board.
+* 3-pin Female XLR connectors with extra switch: these sadly do not exist. It is not clear why Amphenol is not producing those. We could have used 2 per board.
 
-An Olimex A20 Olinuxino Micro will be used for testing, and since 1 special 3.5mm connector, with extra switchgear!, was scrapped from an broken active pc-speaker, the functionality of 1 headphone jack detection interrupt will be tested.
+An Olimex A20 Olinuxino Micro will be used for testing, and since 1 special 3.5mm connector, with extra switchgear!, was scrapped from an broken active pc-speaker, the functionality of 1 headphone and microphone jack detection interrupt was tested:
+
+`[  213.004477] sun4i-codec 1c22c00.codec: Microphone Jack: connected.`
+
+`[  215.104467] sun4i-codec 1c22c00.codec: Microphone Jack: disconnected.`
+
+`[  224.124227] sun4i-codec 1c22c00.codec: Headphone Jack: connected.`
+
+`[  226.494192] sun4i-codec 1c22c00.codec: Headphone Jack: disconnected.`
+
+
+Two new issues were opened, both to make the mixer more useful and to make the interrupts do something more useful.
