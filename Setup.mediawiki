@@ -10,21 +10,19 @@ For now, we will use an sd-card as our storage.
 [http://linux-sunxi.org/Bootable_SD_card#With_separate_boot_partition Partition the sd-card:]
 <pre>fdisk /dev/mmcblk0</pre>
 
-This is what libv's 16GB sd cards look like:
-<pre>Disk /dev/mmcblk0: 14.9 GiB, 16003891200 bytes, 31257600 sectors
+This is what libv's 16GB sd cards look like, with just one big ext4 partition:
+<pre>Disk /dev/mmcblk0: 14.8 GiB, 15819866112 bytes, 30898176 sectors
 Units: sectors of 1 * 512 = 512 bytes
 Sector size (logical/physical): 512 bytes / 512 bytes
 I/O size (minimum/optimal): 512 bytes / 512 bytes
 Disklabel type: dos
-Disk identifier: 0x65796300
+Disk identifier: 0x34f5888d
 
-Device         Boot  Start      End  Sectors  Size Id Type
-/dev/mmcblk0p1        2048   264191   262144  128M  c W95 FAT32 (LBA)
-/dev/mmcblk0p2      264192 31257599 30993408 14.8G 83 Linux</pre>
+Device         Boot Start      End  Sectors  Size Id Type
+/dev/mmcblk0p1       2048 30898175 30896128 14.8G 83 Linux</pre>
 
 Now create filesystems:
-<pre>mkfs.vfat /dev/mmcblk0p1</pre>
-<pre>mkfs.ext4 /dev/mmcblk0p2</pre>
+<pre>mkfs.ext4 /dev/mmcblk0p1</pre>
 
 = rootfs =
 
@@ -67,9 +65,9 @@ Install: <pre>dd if=u-boot-sunxi-with-spl.bin of=/dev/mmcblk0 bs=1k seek=8</pre>
 == Configure ==
 
 Add the file ''boot.cmd'' to the filesytem at /dev/mmcblk0p1:
-<pre>fatload mmc 0 0x46000000 zImage
-fatload mmc 0 0x49000000 sun7i-a20-olinuxino-lime2-fosdem.dtb
-setenv bootargs console=ttyS0,115200 consoleblank=0 cma=256M root=/dev/mmcblk0p2 rootwait panic=10 ${extra}
+<pre>ext4load mmc 0:1 0x46000000 boot/zImage
+ext4load mmc 0:1 0x49000000 boot/sun7i-a20-olinuxino-lime2-fosdem.dtb
+setenv bootargs console=ttyS0,115200 consoleblank=0 cma=256M root=/dev/mmcblk0p1 rootwait panic=10 ${extra}
 bootz 0x46000000 - 0x49000000</pre>
 
 Now run to following to convert ''boot.cmd'' to ''boot.scr'' (''mkimage'' is part of package ''u-boot-tools''):
